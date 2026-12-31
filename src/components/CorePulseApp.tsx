@@ -868,11 +868,10 @@ export function CorePulseApp() {
           {/* Hero Workout Banner */}
           <div className="relative bg-zinc-950">
             <div className="flex flex-col items-center justify-center px-6 py-7 text-center">
-              <ExerciseDiagram
-                type="tuck"
-                label="Featured Core Exercise"
-                className="h-32 w-56"
-              />
+              <div className="rounded-xl border border-zinc-800 bg-black/40 px-5 py-6">
+                <p className="text-sm font-bold text-white">Today's training session</p>
+                <p className="mt-1 text-xs text-zinc-400">Open an exercise to watch its athlete demonstration and follow the exact movement cues.</p>
+              </div>
               {todaysNextDay && (
                 <p className="mt-2 text-xs text-zinc-400">
                   Week {todaysNextDay.weekNumber} • {todaysNextDay.day.dayName}:{" "}
@@ -1475,11 +1474,9 @@ export function CorePulseApp() {
                           <p className="text-xs text-[#E10600]">{ex.durationSeconds} seconds</p>
                         </div>
                       </div>
-                      <ExerciseDiagram
-                        type={spec?.diagramType ?? "crunch"}
-                        label={ex.exerciseName}
-                        className="h-14 w-24"
-                      />
+                      <div className="w-36 shrink-0">
+                        <ExerciseAnimation exerciseId={ex.exerciseId} label={ex.exerciseName} instructions={spec?.instructions} />
+                      </div>
                     </div>
                   );
                 })}
