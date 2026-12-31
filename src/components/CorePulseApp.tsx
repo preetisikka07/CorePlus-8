@@ -38,7 +38,7 @@ import { AdSlot } from "./AdSlot";
 import { CommunityView } from "./CommunityView";
 import { DirectMessagesView } from "./DirectMessagesView";
 import { EatView } from "./EatView";
-import { ExerciseDiagram } from "./ExerciseDiagram";
+import { ExerciseAnimation } from "./ExerciseAnimation";
 import { MemberProfileModal } from "./MemberProfileModal";
 import { NotificationDTO, NotificationsDrawer } from "./NotificationsDrawer";
 import { OnboardingSettingsView } from "./OnboardingSettingsView";
@@ -1324,18 +1324,15 @@ export function CorePulseApp() {
                               </div>
                             </div>
 
-                            <div className="relative h-14 w-24 shrink-0">
-                              <ExerciseDiagram
-                                type={spec?.diagramType ?? "crunch"}
-                                label={ex.exerciseName}
-                                className="h-full w-full"
-                              />
-                              <Play className="absolute inset-0 m-auto h-5 w-5 fill-white/80 text-white" />
+                            <div className="w-40 shrink-0">
+                              <ExerciseAnimation exerciseId={ex.exerciseId} label={ex.exerciseName} instructions={spec?.instructions} />
                             </div>
                           </button>
 
                           {isExpanded && spec && (
                             <div className="space-y-2 border-t border-zinc-900 bg-[#121214] px-4 py-3 text-xs text-zinc-300">
+                              <ExerciseAnimation exerciseId={ex.exerciseId} label={ex.exerciseName} instructions={spec.instructions} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
+                              <p><span className="font-semibold text-white">Start position:</span> {spec.startPosition}</p>
                               <p>{spec.instructions}</p>
                               <p className="text-zinc-400">
                                 <span className="font-semibold text-white">Form cues:</span>{" "}
