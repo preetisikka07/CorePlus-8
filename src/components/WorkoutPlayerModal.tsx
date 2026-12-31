@@ -12,7 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { EXERCISE_MAP } from "@/data/exercises";
-import { ExerciseDiagram } from "./ExerciseDiagram";
+import { ExerciseAnimation } from "./ExerciseAnimation";
 import { WorkoutSessionDTO, formatSecondsMMSS } from "./types";
 
 type AudioMode = "voice_and_beeps" | "beeps_only" | "silent";
@@ -305,10 +305,11 @@ export function WorkoutPlayerModal({
                   </div>
 
                   {!showMistakeSplit ? (
-                    <ExerciseDiagram
-                      type={currentSpec?.diagramType ?? "crunch"}
+                    <ExerciseAnimation
+                      exerciseId={currentItem.exerciseId}
                       label={currentItem.exerciseName}
-                      className="mx-auto h-28 w-44"
+                      instructions={currentSpec?.instructions}
+                      className="mx-auto"
                     />
                   ) : (
                     <div className="grid grid-cols-2 gap-2 rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-left text-[11px]">
