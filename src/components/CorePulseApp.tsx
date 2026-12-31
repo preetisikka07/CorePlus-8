@@ -1330,7 +1330,7 @@ export function CorePulseApp() {
 
                           {isExpanded && spec && (
                             <div className="space-y-2 border-t border-zinc-900 bg-[#121214] px-4 py-3 text-xs text-zinc-300">
-                              <ExerciseAnimation exerciseId={ex.exerciseId} label={ex.exerciseName} instructions={spec.instructions} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
+                              <ExerciseAnimation exerciseId={ex.exerciseId} label={ex.exerciseName} instructions={spec.instructions} startPosition={spec.startPosition} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
                               <p><span className="font-semibold text-white">Start position:</span> {spec.startPosition}</p>
                               <p>{spec.instructions}</p>
                               <p className="text-zinc-400">
