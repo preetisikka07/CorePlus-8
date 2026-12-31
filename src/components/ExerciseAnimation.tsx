@@ -7,6 +7,7 @@ interface ExerciseAnimationProps {
   exerciseId?: string | null;
   label: string;
   instructions?: string;
+  startPosition?: string;
   steps?: string[];
   breathing?: string;
   tips?: string[];
@@ -15,7 +16,7 @@ interface ExerciseAnimationProps {
 }
 
 /** Plays only the matching locally bundled exercise clip. Never substitutes another exercise's footage. */
-export function ExerciseAnimation({ exerciseId, label, instructions, steps = [], breathing, tips = [], mistakes = [], className = "" }: ExerciseAnimationProps) {
+export function ExerciseAnimation({ exerciseId, label, instructions, startPosition, steps = [], breathing, tips = [], mistakes = [], className = "" }: ExerciseAnimationProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [available, setAvailable] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -80,6 +81,7 @@ export function ExerciseAnimation({ exerciseId, label, instructions, steps = [],
             <h4 className="text-sm font-bold text-white">{label}</h4>
             <span className="shrink-0 rounded-full bg-zinc-800 px-2 py-1 text-[10px] font-bold text-amber-300">Demonstration coming soon</span>
           </div>
+          {startPosition && <p className="text-xs leading-relaxed text-zinc-300"><strong>Start position:</strong> {startPosition}</p>}
           <p className="text-xs leading-relaxed text-zinc-300">{instructions || "Follow the exercise-specific written setup and movement cues until a verified athlete video is available."}</p>
           {steps.length > 0 && <ol className="list-decimal space-y-1 pl-4 text-xs leading-relaxed text-zinc-300">{steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
           {breathing && <p className="text-xs text-cyan-200"><strong>Breathing:</strong> {breathing}</p>}
