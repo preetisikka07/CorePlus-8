@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 
 interface ExerciseAnimationProps {
@@ -23,6 +23,16 @@ export function ExerciseAnimation({ exerciseId, label, instructions, startPositi
   const [paused, setPaused] = useState(false);
 
   const source = exerciseId ? `/assets/exercises/${encodeURIComponent(exerciseId)}.mp4` : null;
+
+  useEffect(() => {
+    setAvailable(false);
+    setFailed(false);
+    setPaused(false);
+    if (videoRef.current) {
+      videoRef.current.pause();
+      videoRef.current.currentTime = 0;
+    }
+  }, [exerciseId]);
 
   async function togglePlayback() {
     const video = videoRef.current;
