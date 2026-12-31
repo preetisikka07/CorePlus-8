@@ -260,7 +260,7 @@ export function WorkoutPlayerModal({
               <Text style={styles.timerText}>{fmtSec(secondsLeft)}</Text>
 
               {!current.isRestInterval && spec && (
-                <ExerciseAnimation exerciseId={current.exerciseId} label={current.exerciseName} instructions={spec.instructions} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
+                <ExerciseAnimation exerciseId={current.exerciseId} label={current.exerciseName} instructions={spec.instructions} startPosition={spec.startPosition} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
               )}
 
               {spec && !showMistakeSplit && (
