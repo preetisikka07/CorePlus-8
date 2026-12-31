@@ -7,11 +7,15 @@ interface ExerciseAnimationProps {
   exerciseId?: string | null;
   label: string;
   instructions?: string;
+  steps?: string[];
+  breathing?: string;
+  tips?: string[];
+  mistakes?: string[];
   className?: string;
 }
 
 /** Plays only the matching locally bundled exercise clip. Never substitutes another exercise's footage. */
-export function ExerciseAnimation({ exerciseId, label, instructions, className = "" }: ExerciseAnimationProps) {
+export function ExerciseAnimation({ exerciseId, label, instructions, steps = [], breathing, tips = [], mistakes = [], className = "" }: ExerciseAnimationProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [available, setAvailable] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -77,6 +81,10 @@ export function ExerciseAnimation({ exerciseId, label, instructions, className =
             <span className="shrink-0 rounded-full bg-zinc-800 px-2 py-1 text-[10px] font-bold text-amber-300">Demonstration coming soon</span>
           </div>
           <p className="text-xs leading-relaxed text-zinc-300">{instructions || "Follow the exercise-specific written setup and movement cues until a verified athlete video is available."}</p>
+          {steps.length > 0 && <ol className="list-decimal space-y-1 pl-4 text-xs leading-relaxed text-zinc-300">{steps.map((step, i) => <li key={i}>{step}</li>)}</ol>}
+          {breathing && <p className="text-xs text-cyan-200"><strong>Breathing:</strong> {breathing}</p>}
+          {tips.length > 0 && <p className="text-xs text-emerald-200"><strong>Form:</strong> {tips.join(" • ")}</p>}
+          {mistakes.length > 0 && <p className="text-xs text-amber-200"><strong>Common mistakes:</strong> {mistakes.join(" • ")}</p>}
         </div>
       )}
     </section>
