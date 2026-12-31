@@ -20,7 +20,7 @@ describe("exercise demonstration coaching", () => {
     assert.match(pelvicTilt.startPosition, /lie on your back|supine/i);
     assert.match(pelvicTilt.startPosition, /knees bent/i);
     assert.match(pelvicTilt.instructions, /feet flat/i);
-    assert.match(pelvicTilt.instructions, /buttocks on the floor/i);
+    assert.ok(pelvicTilt.movementSteps.some((step) => /buttocks on the floor/i.test(step)));
     assert.match(pelvicTilt.instructions, /without lifting your hips/i);
   });
 });
