@@ -309,6 +309,10 @@ export function WorkoutPlayerModal({
                       exerciseId={currentItem.exerciseId}
                       label={currentItem.exerciseName}
                       instructions={currentSpec?.instructions}
+                      steps={currentSpec?.movementSteps}
+                      breathing={currentSpec?.breathing}
+                      tips={currentSpec?.formCues}
+                      mistakes={currentSpec?.commonErrors}
                       className="mx-auto"
                     />
                   ) : (
