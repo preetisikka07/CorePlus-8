@@ -13,6 +13,7 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import * as Haptics from "expo-haptics";
 import * as Speech from "expo-speech";
 import { EXERCISE_MAP } from "../data/exercises";
+import { ExerciseAnimation } from "./ExerciseAnimation";
 import { ProgrammeExerciseSeed } from "../data/programme";
 import { evaluatePostSessionAdaptation } from "../lib/recommender";
 
@@ -257,6 +258,10 @@ export function WorkoutPlayerModal({
                 {current.sideLabel ? ` (${current.sideLabel})` : ""}
               </Text>
               <Text style={styles.timerText}>{fmtSec(secondsLeft)}</Text>
+
+              {!current.isRestInterval && spec && (
+                <ExerciseAnimation exerciseId={current.exerciseId} label={current.exerciseName} instructions={spec.instructions} steps={spec.movementSteps} breathing={spec.breathing} tips={spec.formCues} mistakes={spec.commonErrors} />
+              )}
 
               {spec && !showMistakeSplit && (
                 <View style={styles.cueBox}>
