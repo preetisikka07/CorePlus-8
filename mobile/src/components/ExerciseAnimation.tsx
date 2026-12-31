@@ -6,8 +6,8 @@ import { Video, ResizeMode, AVPlaybackStatus } from "expo-av";
 // into the app, so registered clips remain available without network access.
 const EXERCISE_VIDEOS: Record<string, number> = {};
 
-export function ExerciseAnimation({ exerciseId, label, instructions, steps = [], breathing, tips = [], mistakes = [] }: {
-  exerciseId?: string | null; label: string; instructions?: string; steps?: string[];
+export function ExerciseAnimation({ exerciseId, label, instructions, startPosition, steps = [], breathing, tips = [], mistakes = [] }: {
+  exerciseId?: string | null; label: string; instructions?: string; startPosition?: string; steps?: string[];
   breathing?: string; tips?: string[]; mistakes?: string[];
 }) {
   const video = useRef<Video>(null);
@@ -36,6 +36,7 @@ export function ExerciseAnimation({ exerciseId, label, instructions, steps = [],
             <Text style={{ color: "#fff", fontWeight: "800", flex: 1 }}>{label}</Text>
             <Text style={{ color: "#fbbf24", fontSize: 10, fontWeight: "800" }}>Demonstration coming soon</Text>
           </View>
+          {!!startPosition && <Text style={{ color: "#d4d4d8", fontSize: 12, lineHeight: 18 }}>Start: {startPosition}</Text>}
           <Text style={{ color: "#d4d4d8", fontSize: 12, lineHeight: 18 }}>{instructions || "Follow the exercise-specific setup and movement cues."}</Text>
         </>
       )}
